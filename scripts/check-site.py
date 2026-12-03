@@ -35,10 +35,20 @@ class Page(HTMLParser):
 root = Path(__file__).resolve().parents[1] / "public"
 home = (root / "index.html").read_text(encoding="utf-8")
 assert home.index("Featured Projects") < home.index("Latest Posts")
-for path in (root / "index.html", root / "projects/index.html"):
-    text = path.read_text(encoding="utf-8")
-    order = [text.index(name) for name in ("Agent Bridge", "Jobwatch", "Hermes Plugin")]
+for path, projects in (
+    (root / "index.html", ("nvim-python-native", "agent-bridge", "jobwatch")),
+    (root / "projects/index.html", ("nvim-python-native", "agent-bridge", "jobwatch", "hermes-plugin")),
+):
+    page = Page(path.read_text(encoding="utf-8"))
+    order = [page.links.index(f"https://mayurathavale.com/projects/{slug}/") for slug in projects]
     assert order == sorted(order), path
+for path in (root / "index.html", root / "posts/index.html"):
+    page = Page(path.read_text(encoding="utf-8"))
+    assert page.links.index("https://mayurathavale.com/posts/embedding-cpython-in-neovim/") < page.links.index(
+        "https://mayurathavale.com/posts/secure-remote-ssh-vpn-tunnel-aws/"
+    ), path
+post = Page((root / "posts/embedding-cpython-in-neovim/index.html").read_text(encoding="utf-8"))
+assert "https://mayurathavale7.substack.com/p/embedding-cpython-in-neovim" in post.links
 for path in (root / "index.html", root / "about/index.html"):
     page = Page(path.read_text(encoding="utf-8"))
     assert page.links.index("https://mayatdev1569.medium.com") < page.links.index("https://x.com/mayatdev1569")

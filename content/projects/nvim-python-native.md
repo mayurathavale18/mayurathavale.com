@@ -1,6 +1,6 @@
 ---
 title: "nvim-python-native"
-weight: 4
+weight: -1
 date: 2026-12-03
 description: "An independent Neovim fork that embeds CPython as an opt-in scripting runtime and runs Python callbacks inside the editor."
 tags: ["Neovim", "C", "Python", "Lua", "Systems Programming"]
